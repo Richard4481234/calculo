@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>/*kv-dark*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],h=document.documentElement,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t==="light"||t==="dark")h.setAttribute("data-theme",t);function f(){if(t==="dark"||(t!=="light"&&q&&q.matches))h.setAttribute("data-dark","");else h.removeAttribute("data-dark");}f();if(q&&q.addEventListener)q.addEventListener("change",f);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Approach a point from the left and the right and watch what value the function is really heading toward — the limit — and decide whether the curve is continuous there.">
 <meta name="theme-color" content="#ffffff">
@@ -101,6 +102,21 @@
   .legend .dt{width:11px;height:11px;border-radius:50%}
   .legend .oc{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:transparent}
   .tip{position:absolute;top:20px;left:22px;font-size:12px;color:var(--faint);font-family:'JetBrains Mono',monospace;pointer-events:none}
+</style>
+<style id="kv-dark">
+:where(html[data-dark]){color-scheme:dark}
+:where(html[data-dark]) body{--bg-0:#0f141b;--bg-1:#141b24;--panel:rgba(255,255,255,0.045);--line:rgba(200,215,235,0.14);--ink:#e6ebf2;--muted:#a6b0bd;--faint:#7f8a99;--left:#8d6fe0;--bad:#da5a2d}
+:where(html[data-dark]) .seg button:not(:where(.graphwrap, .graphwrap *)){background:rgba(255,255,255,0.121)}
+:where(html[data-dark]) .seg button:hover:not(:where(.graphwrap, .graphwrap *)){border-color:rgba(108,70,214,0.2)}
+:where(html[data-dark]) input[type=range]:not(:where(.graphwrap, .graphwrap *)){background:rgba(211,217,224,0.22)}
+:where(html[data-dark]) input[type=range]:not(:where(.graphwrap, .graphwrap *))::-webkit-slider-thumb{border:2px solid #292929}
+:where(html[data-dark]) input[type=range]:not(:where(.graphwrap, .graphwrap *))::-moz-range-thumb{border:2px solid #292929}
+:where(html[data-dark]) .verdict:not(:where(.graphwrap, .graphwrap *)){background:rgba(255,255,255,0.088)}
+:where(html[data-dark]) .verdict.good:not(:where(.graphwrap, .graphwrap *)){border-color:rgba(127,213,189,0.45)}
+:where(html[data-dark]) .verdict.warn:not(:where(.graphwrap, .graphwrap *)){border-color:rgba(205,165,99,0.45)}
+:where(html[data-dark]) .verdict.bad:not(:where(.graphwrap, .graphwrap *)){border-color:rgba(182,104,76,0.45)}
+:where(html[data-dark]) :where(.graphwrap){color-scheme:light;--bg-0:#ffffff;--bg-1:#f2f5f8;--panel:rgba(255,255,255,0.6);--line:rgba(40,58,84,0.16);--ink:#1b2430;--muted:#59626f;--faint:#8a92a0;--left:#6c46d6;--bad:#d65426;color:var(--ink)}
+:where(html[data-dark]) .graphwrap{--panel:#fbfcfd;border-color:transparent;box-shadow:0 10px 30px -16px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>

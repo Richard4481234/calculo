@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>/*kv-dark*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],h=document.documentElement,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t==="light"||t==="dark")h.setAttribute("data-theme",t);function f(){if(t==="dark"||(t!=="light"&&q&&q.matches))h.setAttribute("data-dark","");else h.removeAttribute("data-dark");}f();if(q&&q.addEventListener)q.addEventListener("change",f);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Calculo — interactive calculus simulations. Drag a point, slide a value, and watch the ideas of calculus happen. Free, with nothing to install.">
 <meta name="theme-color" content="#1f7a6d">
@@ -64,6 +65,26 @@
   .kv-ad:has(ins[data-ad-status="filled"])::before{content:"Advertisement"; display:block; font:12px Arial,Helvetica,sans-serif; color:#888; letter-spacing:.04em; margin:0 0 6px}
   .kv-ad ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important}
   .kv-ad:has(ins[data-ad-status="filled"]){padding-bottom:44px}
+</style>
+<style id="kv-dark">
+:where(html[data-dark]){color-scheme:dark}
+:where(html[data-dark]) body{background:#1e2326;color:#e7e7e7}
+:where(html[data-dark]) .page:not(:where(.graphwrap, .graphwrap *)){background:#161616;border:1px solid #3e4448;border-top:5px solid #82d9cd}
+:where(html[data-dark]) header:not(:where(.graphwrap, .graphwrap *)){border-bottom:1px solid #363c40}
+:where(html[data-dark]) header h1:not(:where(.graphwrap, .graphwrap *)){color:#e0e7ee}
+:where(html[data-dark]) header .tag:not(:where(.graphwrap, .graphwrap *)){color:#8adbd0}
+:where(html[data-dark]) .intro:not(:where(.graphwrap, .graphwrap *)){color:#d9d9d9}
+:where(html[data-dark]) h2:not(:where(.graphwrap, .graphwrap *)){color:#c9e8e8;background:#1c2220;border-left:5px solid #82d9cd}
+:where(html[data-dark]) ul.cat a:not(:where(.graphwrap, .graphwrap *)){color:#78a3ed}
+:where(html[data-dark]) ul.cat .d:not(:where(.graphwrap, .graphwrap *)){color:#adadad}
+:where(html[data-dark]) .about h3:not(:where(.graphwrap, .graphwrap *)){color:#e0e7ee}
+:where(html[data-dark]) a:not(:where(.graphwrap, .graphwrap *)){color:#78a3ed}
+:where(html[data-dark]) .updates b:not(:where(.graphwrap, .graphwrap *)){color:#8adbd0}
+:where(html[data-dark]) .foot:not(:where(.graphwrap, .graphwrap *)){border-top:1px solid #363c40;color:#a2a2aa}
+:where(html[data-dark]) .note:not(:where(.graphwrap, .graphwrap *)){color:#9f9f9f}
+:where(html[data-dark]) .kv-ad:has(ins[data-ad-status="filled"]):not(:where(.graphwrap, .graphwrap *))::before{color:#909090}
+:where(html[data-dark]) :where(.graphwrap){color-scheme:light;;color:var(--ink)}
+:where(html[data-dark]) .graphwrap{--panel:#fbfcfd;border-color:transparent;box-shadow:0 10px 30px -16px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>

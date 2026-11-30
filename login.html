@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>/*kv-dark*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],h=document.documentElement,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t==="light"||t==="dark")h.setAttribute("data-theme",t);function f(){if(t==="dark"||(t!=="light"&&q&&q.matches))h.setAttribute("data-dark","");else h.removeAttribute("data-dark");}f();if(q&&q.addEventListener)q.addEventListener("change",f);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Sign in to Calculo to save your favorite labs and sync them across your devices.">
 <meta name="theme-color" content="#ffffff">
@@ -42,6 +43,17 @@
   .msg.err{display:block;background:rgba(214,84,38,.1);border:1px solid rgba(214,84,38,.4);color:#8a2d15}
   .msg.ok{display:block;background:rgba(14,156,116,.1);border:1px solid rgba(14,156,116,.4);color:#0c5e46}
   .fine{margin-top:20px;font-size:11.5px;color:var(--faint);line-height:1.5;text-align:center}
+</style>
+<style id="kv-dark">
+:where(html[data-dark]){color-scheme:dark}
+:where(html[data-dark]) body{--bg-0:#0f141b;--bg-1:#141b24;--panel:rgba(255,255,255,0.045);--line:rgba(200,215,235,0.14);--ink:#e6ebf2;--muted:#a6b0bd;--faint:#7f8a99;--area:#da5a2d}
+:where(html[data-dark]) input:not(:where(.graphwrap, .graphwrap *)){background:rgba(255,255,255,0.121)}
+:where(html[data-dark]) input:focus:not(:where(.graphwrap, .graphwrap *)){border-color:rgba(127,213,189,0.6)}
+:where(html[data-dark]) .btn:not(:where(.graphwrap, .graphwrap *)){color:#e6f4f0}
+:where(html[data-dark]) .msg.err:not(:where(.graphwrap, .graphwrap *)){border:1px solid rgba(182,104,76,0.4);color:#e59580}
+:where(html[data-dark]) .msg.ok:not(:where(.graphwrap, .graphwrap *)){border:1px solid rgba(127,213,189,0.4);color:#c5eadf}
+:where(html[data-dark]) :where(.graphwrap){color-scheme:light;--bg-0:#ffffff;--bg-1:#f2f5f8;--panel:rgba(255,255,255,0.6);--line:rgba(40,58,84,0.16);--ink:#1b2430;--muted:#59626f;--faint:#8a92a0;--area:#d65426;color:var(--ink)}
+:where(html[data-dark]) .graphwrap{--panel:#fbfcfd;border-color:transparent;box-shadow:0 10px 30px -16px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>

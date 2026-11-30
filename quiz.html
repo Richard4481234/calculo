@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>/*kv-dark*/(function(){try{var m=document.cookie.match(/(?:^|;\s*)kv_look=([^;]*)/),v=m?decodeURIComponent(m[1]).split("-"):[],t=v[0],h=document.documentElement,q=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t==="light"||t==="dark")h.setAttribute("data-theme",t);function f(){if(t==="dark"||(t!=="light"&&q&&q.matches))h.setAttribute("data-dark","");else h.removeAttribute("data-dark");}f();if(q&&q.addEventListener)q.addEventListener("change",f);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Practice calculus with a quick, self-checking quiz — derivatives, integrals, limits, the chain rule and more, with a fresh set every time.">
 <meta name="theme-color" content="#ffffff">
@@ -77,6 +78,19 @@
   .result p{color:var(--muted);font-size:14.5px;margin:12px auto 0;max-width:420px;line-height:1.55}
   .result .row{justify-content:center;margin-top:26px}
   footer{max-width:1160px;margin:20px auto 0;padding:26px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;text-align:center}
+</style>
+<style id="kv-dark">
+:where(html[data-dark]){color-scheme:dark}
+:where(html[data-dark]) body{--bg-0:#0f141b;--bg-1:#141b24;--panel:rgba(255,255,255,0.045);--line:rgba(200,215,235,0.14);--ink:#e6ebf2;--muted:#a6b0bd;--faint:#7f8a99;--deriv:#8d6fe0;--area:#da5a2d}
+:where(html[data-dark]) .prog:not(:where(.graphwrap, .graphwrap *)){background:rgba(211,217,224,0.18)}
+:where(html[data-dark]) .choice:not(:where(.graphwrap, .graphwrap *)){background:rgba(255,255,255,0.11)}
+:where(html[data-dark]) .choice:hover:not(:disabled):not(:where(.graphwrap, .graphwrap *)){border-color:rgba(127,213,189,0.5)}
+:where(html[data-dark]) .choice .k:not(:where(.graphwrap, .graphwrap *)){background:rgba(211,217,224,0.14)}
+:where(html[data-dark]) .choice.correct .k:not(:where(.graphwrap, .graphwrap *)){color:#e6f4f0}
+:where(html[data-dark]) .choice.wrong .k:not(:where(.graphwrap, .graphwrap *)){color:#f5eae5}
+:where(html[data-dark]) .btn:not(:where(.graphwrap, .graphwrap *)){color:#e6f4f0}
+:where(html[data-dark]) :where(.graphwrap){color-scheme:light;--bg-0:#ffffff;--bg-1:#f2f5f8;--panel:rgba(255,255,255,0.55);--line:rgba(40,58,84,0.16);--ink:#1b2430;--muted:#59626f;--faint:#8a92a0;--deriv:#6c46d6;--area:#d65426;color:var(--ink)}
+:where(html[data-dark]) .graphwrap{--panel:#fbfcfd;border-color:transparent;box-shadow:0 10px 30px -16px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
