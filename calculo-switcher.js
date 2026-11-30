@@ -409,7 +409,8 @@
       + '<rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/>'
       + '<path d="M5 15 C 9 15, 10 8, 13 8 S 18 14, 19 10" stroke="#0e9c74" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'
       + '<span class="cxsw-txt">Labs</span><span class="cxsw-chev">▴</span></button>'
-      + '<div class="cxsw-menu" role="menu"><div class="cxsw-lab">Knovay labs</div>' + rows + embedRow + saveRow
+      + '<div class="cxsw-menu" role="menu"><div class="cxsw-lab">Knovay labs</div>' + rows
+      + '<a role="menuitem" href="https://knovay.com/settings/"><span class="cxsw-ic" style="background:rgba(74,85,101,.14);color:#4a5565">⚙︎</span>Settings</a>' + embedRow + saveRow
       + '<div class="cxsw-div"></div><div class="cxsw-acct" id="cxswAcct"></div></div>';
     document.body.appendChild(wrap);
 
