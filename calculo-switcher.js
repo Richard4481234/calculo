@@ -223,7 +223,7 @@
     + "#cxnav .cxnav-k{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a92a0}"
     + "#cxnav .cxnav-t{font:600 12.5px 'Inter',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + "#cxnav a.nx{text-align:right}"
-    + "@media(max-width:640px){#cxnav .cxnav-tx{display:none}#cxnav a{padding:10px 12px}}"
+    + "@media(max-width:640px){#cxnav .cxnav-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}#cxnav a{padding:10px 12px}}"
     /* accessibility: focusable diagram + reduced-motion guard */
     + ".graphwrap canvas.cx-focusable{outline:none}"
     + ".graphwrap canvas.cx-focusable:focus-visible{outline:3px solid rgba(14,156,116,.75);outline-offset:3px;border-radius:8px}"
@@ -358,12 +358,13 @@
     nav.id = 'cxnav';
     nav.setAttribute('aria-label', 'Lab navigation');
     nav.innerHTML =
-      '<a class="pv" href="' + prev.f + '" rel="prev" aria-label="Previous lab: ' + prev.t + '">'
-        + '<span class="cxnav-ar">‹</span>'
+      // No aria-label: the visible words are the name ("Prev Related Rates"), so speech input matches what is shown.
+      '<a class="pv" href="' + prev.f + '" rel="prev">'
+        + '<span class="cxnav-ar" aria-hidden="true">‹</span>'
         + '<span class="cxnav-tx"><span class="cxnav-k">Prev</span><span class="cxnav-t">' + prev.t + '</span></span></a>'
-      + '<a class="nx" href="' + next.f + '" rel="next" aria-label="Next lab: ' + next.t + '">'
+      + '<a class="nx" href="' + next.f + '" rel="next">'
         + '<span class="cxnav-tx"><span class="cxnav-k">Next</span><span class="cxnav-t">' + next.t + '</span></span>'
-        + '<span class="cxnav-ar">›</span></a>';
+        + '<span class="cxnav-ar" aria-hidden="true">›</span></a>';
     document.body.appendChild(nav);
 
     document.addEventListener('keydown', function(e){
@@ -407,7 +408,7 @@
       : '';
 
     wrap.innerHTML =
-      '<button type="button" class="cxsw-btn" aria-haspopup="true" aria-expanded="false" aria-label="Switch labs">'
+      '<button type="button" class="cxsw-btn" aria-haspopup="true" aria-expanded="false" aria-label="Labs: switch to another Knovay lab">'
       + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
       + '<rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/>'
       + '<path d="M5 15 C 9 15, 10 8, 13 8 S 18 14, 19 10" stroke="#0e9c74" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'
@@ -499,4 +500,17 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
+})();
+
+/* Accessibility (Knovay 2.0, M1.5): announce slider values together with their units.
+   Sliders carry data-unit (added by knovay/tools/a11y/label-controls.py); screen readers then hear
+   "25 meters per second" instead of a bare "25". Values set by the simulation are re-read on focus. */
+(function () {
+  function sync(el) { var u = el.getAttribute('data-unit'); if (u) el.setAttribute('aria-valuetext', el.value + ' ' + u); }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="range"][data-unit]'), function (el) {
+      sync(el); ['input', 'change', 'focus'].forEach(function (t) { el.addEventListener(t, function () { sync(el); }); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
