@@ -211,16 +211,18 @@
   // does this delta keep |f(x)-L| < eps for all 0<|x-c|<delta?
   function deltaWorks(d, L){
     var fn = FNS[fi];
-    for(var s=-1;s<=1;s+=0.01){
-      if(Math.abs(s) < 1e-9) continue;
-      var x = c + d*s; if(!fn.dom(x)) continue;
+    // integer steps so the window's edges (s = ±1) are always checked; adding 0.01 repeatedly in floating point
+    // stopped at s = 0.99, which let "largest δ" come out up to 1% too large (Knovay 2.0 M1.5 verification)
+    for(var k=-200;k<=200;k++){
+      if(k === 0) continue;
+      var x = c + d*(k/200); if(!fn.dom(x)) continue;
       if(Math.abs(f(x) - L) > eps + 1e-9) return false;
     }
     return true;
   }
   function largestDelta(L){
     var step = 0.005, best = 0;
-    for(var d=step; d<=2; d+=step){ if(deltaWorks(d, L)) best = d; else break; }
+    for(var i=1; i<=400; i++){ var d = i*step; if(deltaWorks(d, L)) best = d; else break; }
     return best;
   }
 
