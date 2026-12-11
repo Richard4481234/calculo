@@ -87,6 +87,7 @@
   .readout .r .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
   .readout .r .v{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink);margin-top:3px}
   .readout .r .v.eps{color:var(--eps)} .readout .r .v.del{color:var(--del)}
+  .numnote{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted, #5b5f6b)}
   .verdict{grid-column:1/-1;margin-top:2px;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.5;border:1px solid var(--line);background:rgba(255,255,255,.4)}
   .verdict b{color:var(--ink);font-weight:600}
   .verdict.ok{border-color:rgba(14,156,116,.45);background:rgba(14,156,116,.10)}
@@ -117,13 +118,12 @@
 :where(html[data-dark]) :where(.graphwrap){color-scheme:light;--bg-0:#ffffff;--bg-1:#f2f5f8;--panel:rgba(255,255,255,0.6);--line:rgba(40,58,84,0.16);--ink:#1b2430;--muted:#59626f;--faint:#8a92a0;--del:#6c46d6;--bad:#d65426;color:var(--ink)}
 :where(html[data-dark]) .graphwrap{--panel:#fbfcfd;border-color:transparent;box-shadow:0 10px 30px -16px rgba(0,0,0,.7)}
 </style>
-<!--kv-strip-head-->
-<script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
+<!--kv-strip-head:standard--><script>(function(){var e=/[?&]embed(=|&|$)/.test(location.search);try{e=e||window.top!==window.self}catch(x){e=true}if(e)document.documentElement.className+=" kv-embed"})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
-<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) body{padding-bottom:92px}</style>
+<style id="kv-strip-style">.kv-strip{background:#0B1F3A;color:#C7D2E3;font:600 14px/1 'Source Sans 3','Segoe UI',Roboto,Helvetica,Arial,sans-serif;position:relative;z-index:50}.kv-strip *{box-sizing:border-box}.kv-strip-in{max-width:1180px;margin:0 auto;padding:0 32px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kv-strip a{color:#DCE4EF;text-decoration:none}.kv-strip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.kv-strip a:focus-visible{outline:2px solid #F2B632;outline-offset:2px;border-radius:3px}.kv-strip-home{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-weight:700}.kv-strip-home svg{width:22px;height:22px;display:block}.kv-strip ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.kv-strip ul::-webkit-scrollbar{display:none}.kv-strip li{white-space:nowrap}.kv-strip li a{display:inline-block;padding:11px 0 9px;border-bottom:3px solid transparent}.kv-strip li a[aria-current]{color:#fff;border-bottom-color:#F2B632}.kv-strip .kv-s{display:none}@media(max-width:700px){.kv-strip-in{padding:0 14px;gap:12px}.kv-strip-home span{display:none}.kv-strip ul{gap:14px;font-size:13.5px}.kv-strip .kv-l{display:none}.kv-strip .kv-s{display:inline}}@media print{.kv-strip{display:none}}html.kv-embed .kv-strip{display:none}html:not(.kv-embed) body{padding-bottom:92px}</style><!--/kv-strip-head-->
 </head>
 <body>
-<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/" aria-current="page">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li></ul></div></nav>
+<!--kv-strip--><nav class="kv-strip" aria-label="Knovay labs"><div class="kv-strip-in"><a class="kv-strip-home" href="https://knovay.com/" aria-label="Knovay home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12305A"/><ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#fff" stroke-width="2.6"/><polygon points="32,19 34.55,29.45 45,32 34.55,34.55 32,45 29.45,34.55 19,32 29.45,29.45" fill="#F2B632" stroke="#12305A" stroke-width="2" stroke-linejoin="round"/><circle cx="51.95" cy="27.66" r="3.8" fill="#fff" stroke="#12305A" stroke-width="1.6"/></svg><span>Knovay</span></a><ul><li><a href="https://geoproof.knovay.com/">GeoProof</a></li><li><a href="https://physica.knovay.com/">Physica</a></li><li><a href="https://calculo.knovay.com/" aria-current="page">Calculo</a></li><li><a href="https://uil.knovay.com/"><span class="kv-l">UIL Practice</span><span class="kv-s">UIL</span></a></li><li><a href="https://knovay.com/games/"><span class="kv-l">Math Games</span><span class="kv-s">Games</span></a></li><li><a href="https://knovay.com/explore/"><span class="kv-l">Search all labs</span><span class="kv-s">Search</span></a></li></ul></div></nav><!--/kv-strip-->
 
   <header class="head">
     <div>
@@ -150,15 +150,15 @@
 
       <div class="ctl">
         <div class="row"><label>Target&nbsp;&nbsp;c</label><span class="val" id="cVal">1.00</span></div>
-        <input type="range" id="c" min="-3" max="3" step="0.05" value="1">
+        <input type="range" id="c" min="-3" max="3" step="0.05" value="1" aria-label="Target c">
       </div>
       <div class="ctl">
         <div class="row"><label>Tolerance&nbsp;&nbsp;&epsilon;</label><span class="val eps" id="epsVal">0.60</span></div>
-        <input type="range" id="eps" min="0.05" max="1.5" step="0.01" value="0.6">
+        <input type="range" id="eps" min="0.05" max="1.5" step="0.01" value="0.6" aria-label="Tolerance ε">
       </div>
       <div class="ctl">
         <div class="row"><label>Window&nbsp;&nbsp;&delta;</label><span class="val del" id="delVal">0.50</span></div>
-        <input type="range" id="delta" min="0.01" max="2" step="0.01" value="0.5">
+        <input type="range" id="delta" min="0.01" max="2" step="0.01" value="0.5" aria-label="Window δ">
       </div>
 
       <div class="btnrow"><button class="autobtn" id="auto">Find the largest &delta; that works</button></div>
@@ -167,9 +167,12 @@
         <div class="r"><div class="k">Limit&nbsp;&nbsp;L</div><div class="v" id="oL">&mdash;</div></div>
         <div class="r"><div class="k">Your &delta;</div><div class="v del" id="oDel">&mdash;</div></div>
         <div class="r"><div class="k">&epsilon;-band</div><div class="v eps" id="oEps">&mdash;</div></div>
-        <div class="r"><div class="k">Largest &delta; possible</div><div class="v del" id="oBest">&mdash;</div></div>
+        <div class="r"><div class="k">Largest &delta; found</div><div class="v del" id="oBest">&mdash;</div></div>
         <div class="verdict" id="verdict"><span class="tag">Challenge</span><span id="vtext"></span></div>
       </div>
+      <p class="numnote">&ldquo;Largest &delta; found&rdquo; comes from a numerical search: it tries &delta; in steps of 0.005 and checks
+        400 points across each window. It is a good estimate, not a proof, and the true largest &delta; can be a little
+        larger (for x&sup2; at c&nbsp;=&nbsp;1 with &epsilon;&nbsp;=&nbsp;0.6 it is 0.2649, and the search reports 0.260).</p>
     </aside>
 
     <div class="graphwrap">
@@ -212,16 +215,18 @@
   // does this delta keep |f(x)-L| < eps for all 0<|x-c|<delta?
   function deltaWorks(d, L){
     var fn = FNS[fi];
-    for(var s=-1;s<=1;s+=0.01){
-      if(Math.abs(s) < 1e-9) continue;
-      var x = c + d*s; if(!fn.dom(x)) continue;
+    // integer steps so the window's edges (s = ±1) are always checked; adding 0.01 repeatedly in floating point
+    // stopped at s = 0.99, which let "largest δ" come out up to 1% too large (Knovay 2.0 M1.5 verification)
+    for(var k=-200;k<=200;k++){
+      if(k === 0) continue;
+      var x = c + d*(k/200); if(!fn.dom(x)) continue;
       if(Math.abs(f(x) - L) > eps + 1e-9) return false;
     }
     return true;
   }
   function largestDelta(L){
     var step = 0.005, best = 0;
-    for(var d=step; d<=2; d+=step){ if(deltaWorks(d, L)) best = d; else break; }
+    for(var i=1; i<=400; i++){ var d = i*step; if(deltaWorks(d, L)) best = d; else break; }
     return best;
   }
 
@@ -326,7 +331,7 @@
       vt.innerHTML = 'The two sides of <b>c</b> head to different values, so no single L exists. For a small enough ε <b>no δ can ever work</b> — the limit fails the test, exactly as it should.';
     } else if(works){
       v.className = "verdict ok";
-      vt.innerHTML = 'Met! Across the whole window <b>c ± ' + fmt(delta,2) + '</b> the curve stays inside <b>L ± ε</b>. You could go as wide as <b>δ = ' + fmt(best,3) + '</b> and still succeed.';
+      vt.innerHTML = 'Met! Across the whole window <b>c ± ' + fmt(delta,2) + '</b> the curve stays inside <b>L ± ε</b>. The search found that <b>δ = ' + fmt(best,3) + '</b> also works; the true largest δ may be a little larger.';
     } else {
       v.className = "verdict no";
       vt.innerHTML = 'Too wide — near the window&rsquo;s edge the curve (shown red) escapes the ε-band. Shrink δ below <b>' + fmt(best,3) + '</b> and the challenge is met.';
