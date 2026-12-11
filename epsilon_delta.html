@@ -87,6 +87,7 @@
   .readout .r .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
   .readout .r .v{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink);margin-top:3px}
   .readout .r .v.eps{color:var(--eps)} .readout .r .v.del{color:var(--del)}
+  .numnote{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted, #5b5f6b)}
   .verdict{grid-column:1/-1;margin-top:2px;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.5;border:1px solid var(--line);background:rgba(255,255,255,.4)}
   .verdict b{color:var(--ink);font-weight:600}
   .verdict.ok{border-color:rgba(14,156,116,.45);background:rgba(14,156,116,.10)}
@@ -166,9 +167,12 @@
         <div class="r"><div class="k">Limit&nbsp;&nbsp;L</div><div class="v" id="oL">&mdash;</div></div>
         <div class="r"><div class="k">Your &delta;</div><div class="v del" id="oDel">&mdash;</div></div>
         <div class="r"><div class="k">&epsilon;-band</div><div class="v eps" id="oEps">&mdash;</div></div>
-        <div class="r"><div class="k">Largest &delta; possible</div><div class="v del" id="oBest">&mdash;</div></div>
+        <div class="r"><div class="k">Largest &delta; found</div><div class="v del" id="oBest">&mdash;</div></div>
         <div class="verdict" id="verdict"><span class="tag">Challenge</span><span id="vtext"></span></div>
       </div>
+      <p class="numnote">&ldquo;Largest &delta; found&rdquo; comes from a numerical search: it tries &delta; in steps of 0.005 and checks
+        400 points across each window. It is a good estimate, not a proof, and the true largest &delta; can be a little
+        larger (for x&sup2; at c&nbsp;=&nbsp;1 with &epsilon;&nbsp;=&nbsp;0.6 it is 0.2649, and the search reports 0.260).</p>
     </aside>
 
     <div class="graphwrap">

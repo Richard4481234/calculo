@@ -345,11 +345,13 @@
 
     var R = fn.rad(a), d = Math.abs(xt - a), hint = document.getElementById('hint');
     if(!isFinite(R)){
-      hint.innerHTML = 'This series converges <b>everywhere</b> — add terms and the error keeps shrinking, no matter where x is.';
+      hint.innerHTML = 'This series converges <b>everywhere</b>: with enough terms the error shrinks toward zero at any x. Far from the centre it can grow for the first few terms before it falls.';
     } else if(d > R + 1e-9){
-      hint.innerHTML = 'The test point is <b>outside the radius R = ' + fmt(R,3) + '</b>. Past it the series <b>diverges</b> — adding terms makes the gap grow, not shrink.';
+      hint.innerHTML = 'The test point is <b>outside the radius R = ' + fmt(R,3) + '</b>. Past it the series <b>diverges</b>: adding terms eventually makes the gap grow, not shrink.';
+    } else if(d > R - 1e-9){
+      hint.innerHTML = 'The test point is <b>exactly on the radius R = ' + fmt(R,3) + '</b>. On the edge the series may converge (slowly) or diverge, depending on the function and the side, so the error may not settle.';
     } else {
-      hint.innerHTML = 'Inside the radius <b>R = ' + fmt(R,3) + '</b> (the shaded band). Here more terms mean a smaller error; step <b>n</b> up and watch it fall.';
+      hint.innerHTML = 'Inside the radius <b>R = ' + fmt(R,3) + '</b> (the shaded band). Here the error goes to zero as terms are added (not always at every single step); step <b>n</b> up and watch it fall.';
     }
     draw();
   }
