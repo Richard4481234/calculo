@@ -331,7 +331,7 @@
       vt.innerHTML = 'The two sides of <b>c</b> head to different values, so no single L exists. For a small enough ε <b>no δ can ever work</b> — the limit fails the test, exactly as it should.';
     } else if(works){
       v.className = "verdict ok";
-      vt.innerHTML = 'Met! Across the whole window <b>c ± ' + fmt(delta,2) + '</b> the curve stays inside <b>L ± ε</b>. You could go as wide as <b>δ = ' + fmt(best,3) + '</b> and still succeed.';
+      vt.innerHTML = 'Met! Across the whole window <b>c ± ' + fmt(delta,2) + '</b> the curve stays inside <b>L ± ε</b>. The search found that <b>δ = ' + fmt(best,3) + '</b> also works; the true largest δ may be a little larger.';
     } else {
       v.className = "verdict no";
       vt.innerHTML = 'Too wide — near the window&rsquo;s edge the curve (shown red) escapes the ε-band. Shrink δ below <b>' + fmt(best,3) + '</b> and the challenge is met.';
