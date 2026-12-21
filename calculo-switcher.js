@@ -113,9 +113,25 @@
 
   function buildQuickCheck(entry){
     var topic = LABQUIZ[entry.f]; if (!topic) return;
-    if (!document.getElementById('calculo-quiz-js')){
-      var qs = document.createElement('script'); qs.src = 'calculo-quiz.js'; qs.id = 'calculo-quiz-js';
-      document.head.appendChild(qs);
+    // Load on demand. If offline, leave the simulation usable and allow a retry.
+    function loadQuiz(){
+      if (window.CalculoQuiz) { run(); return; }
+      body.innerHTML = '<p class="cxqc-msg" role="status">Loading questions…</p>';
+      var script = document.createElement('script');
+      script.src = 'calculo-quiz.js'; script.id = 'calculo-quiz-js';
+      var timer = setTimeout(finish,10000);
+      function finish(){
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (window.CalculoQuiz) { run(); return; }
+        script.remove();
+        body.innerHTML = '<p class="cxqc-msg" role="alert">Questions could not load. Check your connection and try again.</p><button type="button" class="cxqc-btn">Try again</button>';
+        var retry = body.querySelector('button');
+        retry.addEventListener('click',loadQuiz);
+        if (wrap.open) retry.focus({preventScroll:true});
+      }
+      script.onload = script.onerror = finish;
+      document.head.appendChild(script);
     }
     var host = document.querySelector('.cxnote') || document.querySelector('.stage');
     var wrap = document.createElement('details'); wrap.className = 'cxqc';
@@ -125,19 +141,21 @@
 
     function startState(){
       body.innerHTML = '<button type="button" class="cxqc-btn" id="cxqcStart">Start · 3 questions</button>';
-      body.querySelector('#cxqcStart').addEventListener('click', run);
+      body.querySelector('#cxqcStart').addEventListener('click', loadQuiz);
     }
     function run(){
-      if (!window.CalculoQuiz){ body.innerHTML = '<p class="cxqc-msg">Loading…</p>'; setTimeout(run, 200); return; }
       var qs = window.CalculoQuiz.makeQuiz(3, topic);
       if (!qs.length){ body.innerHTML = '<p class="cxqc-msg">No questions available.</p>'; return; }
       var idx = 0, score = 0;
       function renderQ(){
         var q = qs[idx], h = '<div class="cxqc-q">' + q.prompt + '</div><div class="cxqc-choices">';
         q.choices.forEach(function(c, i){ h += '<button type="button" class="cxqc-choice" data-i="' + i + '">' + c.html + '</button>'; });
-        h += '</div><div class="cxqc-fb" id="cxqcFb"></div><div class="cxqc-row"><span class="cxqc-prog">' + (idx+1) + ' / 3</span>'
-          + '<button type="button" class="cxqc-btn" id="cxqcNext" hidden>' + (idx===2 ? 'See result' : 'Next') + '</button></div>';
+        h += '</div><div class="cxqc-fb" id="cxqcFb" role="status"></div><div class="cxqc-row"><span class="cxqc-prog">' + (idx+1) + ' / ' + qs.length + '</span>'
+          + '<button type="button" class="cxqc-btn" id="cxqcNext" hidden>' + (idx===qs.length-1 ? 'See result' : 'Next') + '</button></div>';
         body.innerHTML = h;
+        var prompt = body.querySelector('.cxqc-q');
+        prompt.tabIndex = -1;
+        if (wrap.open) prompt.focus({preventScroll:true});
         var answered = false, ci = -1; q.choices.forEach(function(c, i){ if (c.correct) ci = i; });
         Array.prototype.forEach.call(body.querySelectorAll('.cxqc-choice'), function(b){
           b.addEventListener('click', function(){
@@ -146,12 +164,16 @@
             var fb = body.querySelector('#cxqcFb');
             if (i===ci){ score++; fb.innerHTML = '<b>Correct.</b>'; } else fb.innerHTML = '<b>Not quite.</b> Answer: <b>' + q.choices[ci].html + '</b>.';
             body.querySelector('#cxqcNext').hidden = false;
+            body.querySelector('#cxqcNext').focus({preventScroll:true});
           });
         });
-        body.querySelector('#cxqcNext').addEventListener('click', function(){ idx++; if (idx>=3) result(); else renderQ(); });
+        body.querySelector('#cxqcNext').addEventListener('click', function(){ idx++; if (idx>=qs.length) result(); else renderQ(); });
       }
       function result(){
-        body.innerHTML = '<div class="cxqc-result">You got <b>' + score + ' / 3</b>.</div><button type="button" class="cxqc-btn" id="cxqcAgain">Try 3 more</button>';
+        body.innerHTML = '<div class="cxqc-result">You got <b>' + score + ' / ' + qs.length + '</b>.</div><button type="button" class="cxqc-btn" id="cxqcAgain">Try 3 more</button>';
+        var resultText = body.querySelector('.cxqc-result');
+        resultText.tabIndex = -1;
+        if (wrap.open) resultText.focus({preventScroll:true});
         body.querySelector('#cxqcAgain').addEventListener('click', run);
       }
       renderQ();
@@ -496,7 +518,18 @@
 
     buildNav();
     buildA11y();
-    if (labEntry){ buildFav(labEntry); buildNote(labEntry); buildQuickCheck(labEntry); markVisited(file); }
+    if (labEntry){
+      buildFav(labEntry); buildNote(labEntry); buildQuickCheck(labEntry); markVisited(file);
+      var header = document.querySelector('.kv-calculus header.head');
+      if (header){
+        var tools = document.createElement('div'); tools.className = 'cal-tools';
+        ['cxnav','cxfav','cxsw'].forEach(function(id){
+          var item = document.getElementById(id);
+          if (item) tools.appendChild(item);
+        });
+        header.after(tools);
+      }
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
@@ -514,4 +547,13 @@
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// Expose the current function, curve or series choice to keyboard and screen-reader users.
+(function(){
+  document.querySelectorAll('.seg button[data-i]').forEach(function(button){
+    function sync(){button.setAttribute('aria-pressed', String(button.classList.contains('on')));}
+    sync();
+    new MutationObserver(sync).observe(button, {attributes:true,attributeFilter:['class']});
+  });
 })();
