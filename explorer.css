@@ -25,6 +25,15 @@ html[data-dark] body.kv-calculus {
 .kv-calculus .panel .seg button { border-radius:9px; min-height:38px; font-size:13px; background:var(--lab-paper); color:var(--lab-secondary); }
 .kv-calculus .panel .seg button.on { background:var(--lab-muted); color:var(--lab-action); border-color:var(--lab-action); font-weight:600; }
 .kv-calculus .panel :is(.row,.ctl,.seg) { min-width:0; }
+/* Keep the graph colours on white. Give small readouts their own ink on each panel. */
+.kv-calculus .panel .readout {
+  --guess:#a43b14; --eps:#855000; --del:#5733ac;
+}
+html[data-dark] .kv-calculus .panel .readout {
+  --guess:#ffb798; --eps:#ffcf76; --del:#c7b7ff;
+}
+.kv-calculus .panel .verdict.ok .tag { color:var(--lab-action); }
+.kv-calculus .panel .verdict.no .tag { color:var(--guess); }
 .kv-calculus .ctl input[type=range] { min-width:0; max-width:100%; margin-inline:0; }
 .kv-calculus .panel .animbtn,.kv-calculus .cxqc-btn { min-height:40px; color:white; background:#086952; border-color:#086952; }
 .kv-calculus :is(button,summary,a,input,.cxqc-q,.cxqc-result):focus-visible { outline:3px solid var(--lab-action); outline-offset:3px; }
