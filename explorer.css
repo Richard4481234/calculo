@@ -1,0 +1,66 @@
+/* All Calculo graphs use a light plotting surface. Semantic line colours stay local. */
+body.kv-calculus {
+  --lab-ink:#12283d; --lab-secondary:#465d70; --lab-quiet:#536a7b; --lab-paper:#fff;
+  --lab-bg:#f3f7f8; --lab-edge:#d3e0e4; --lab-action:#096c56; --lab-muted:#e2f4ee;
+  background:var(--lab-bg); color:var(--lab-ink); font-family:Inter,"Segoe UI",sans-serif;
+  --ink:var(--lab-ink); --muted:var(--lab-secondary); --faint:var(--lab-quiet); --line:var(--lab-edge);
+  --panel:var(--lab-paper); --r:14px;
+}
+html[data-dark] body.kv-calculus {
+  --lab-ink:#edf3fc; --lab-secondary:#c0cfe1; --lab-quiet:#adbed6; --lab-paper:#152338;
+  --lab-bg:#0e1624; --lab-edge:#374c61; --lab-action:#73dfc1; --lab-muted:#173d3d;
+}
+.kv-calculus :is(.head,.stage,.cal-tools,.cxnote,.cxqc) { max-width:1180px; box-sizing:border-box; margin-inline:auto; padding-inline:28px; }
+.kv-calculus .head { padding-block:22px 0; display:block; }
+.kv-calculus .head .back { color:var(--lab-action); font:600 14px/1.35 Inter,"Segoe UI",sans-serif; }
+.kv-calculus .head .kicker { color:var(--lab-action); font:700 12px/1.4 Inter,"Segoe UI",sans-serif; letter-spacing:.13em; }
+.kv-calculus .head h1 { font:600 clamp(28px,3vw,38px)/1.14 Fraunces,Georgia,serif; letter-spacing:-.025em; margin:5px 0 0; }
+.kv-calculus .head .sub { color:var(--lab-secondary); text-align:left; max-width:830px; line-height:1.55; font-size:15px; margin:9px 0 0; }
+.kv-calculus .stage { gap:20px; margin-top:16px; padding-bottom:22px; grid-template-columns:minmax(0,1fr) 326px; }
+.kv-calculus .stage > .panel { grid-column:2; grid-row:1; min-width:0; padding:20px; }
+.kv-calculus .stage > .graphwrap { grid-column:1; grid-row:1; min-width:0; background:#fff; color:#182938; }
+.kv-calculus .stage > :is(.graphwrap,.panel) { border-radius:14px; border:1px solid var(--lab-edge); box-shadow:0 9px 25px -21px #11274360; }
+.kv-calculus .graphwrap .tip { position:static; text-align:center; margin:10px auto 0; color:#496276; font:500 13px/1.45 Inter,"Segoe UI",sans-serif; white-space:normal; overflow-wrap:anywhere; }
+.kv-calculus .graphwrap .legend { color:#385064; flex-wrap:wrap; }
+.kv-calculus .panel .seg button { border-radius:9px; min-height:38px; font-size:13px; background:var(--lab-paper); color:var(--lab-secondary); }
+.kv-calculus .panel .seg button.on { background:var(--lab-muted); color:var(--lab-action); border-color:var(--lab-action); font-weight:600; }
+.kv-calculus .panel :is(.row,.ctl,.seg) { min-width:0; }
+/* Keep the graph colours on white. Give small readouts their own ink on each panel. */
+.kv-calculus .panel .readout {
+  --guess:#a43b14; --eps:#855000; --del:#5733ac;
+}
+html[data-dark] .kv-calculus .panel .readout {
+  --guess:#ffb798; --eps:#ffcf76; --del:#c7b7ff;
+}
+.kv-calculus .panel .verdict.ok .tag { color:var(--lab-action); }
+.kv-calculus .panel .verdict.no .tag { color:var(--guess); }
+.kv-calculus .ctl input[type=range] { min-width:0; max-width:100%; margin-inline:0; }
+.kv-calculus .panel .animbtn,.kv-calculus .cxqc-btn { min-height:40px; color:white; background:#086952; border-color:#086952; }
+.kv-calculus :is(button,summary,a,input,.cxqc-q,.cxqc-result):focus-visible { outline:3px solid var(--lab-action); outline-offset:3px; }
+.kv-calculus .cal-tools { display:flex; gap:10px; align-items:center; margin-top:14px; }
+.kv-calculus .cal-tools #cxnav { position:static; margin-right:auto; gap:8px; z-index:auto; }
+.kv-calculus .cal-tools #cxsw { position:relative; right:auto; bottom:auto; }
+.kv-calculus .cal-tools #cxsw .cxsw-menu { bottom:auto; top:calc(100% + 8px); max-width:calc(100vw - 32px); min-width:min(225px, calc(100vw - 32px)); max-height:min(56vh,420px); overflow-y:auto; }
+.kv-calculus .cal-tools #cxfav { position:static; width:40px; height:40px; flex:none; }
+.kv-calculus .cal-tools #cxnav a,.kv-calculus .cal-tools #cxsw .cxsw-btn,.kv-calculus .cal-tools #cxfav {
+  box-shadow:none; border:1px solid var(--lab-edge); color:var(--lab-ink); background:var(--lab-paper); min-height:40px; border-radius:9px;
+}
+.kv-calculus .cal-tools #cxfav[aria-pressed=true] { background:var(--lab-muted); color:var(--lab-action); }
+.kv-calculus .cal-tools #cxnav .cxnav-k { font-size:10px; color:var(--lab-quiet); }
+.kv-calculus .cal-tools #cxnav .cxnav-ar { color:var(--lab-action); }
+@media(max-width:920px) {
+  .kv-calculus :is(.head,.stage,.cal-tools,.cxnote,.cxqc) { padding-inline:16px; }
+  .kv-calculus .stage { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .kv-calculus .stage > .panel { grid-column:1; grid-row:auto; padding:16px; }
+  .kv-calculus .stage > .graphwrap { padding:8px; }
+  .kv-calculus .panel .seg button { min-height:42px; }
+  .kv-calculus .head { padding-top:16px; }
+}
+@media(max-width:640px) {
+  .kv-calculus .cal-tools #cxnav a { min-width:40px; justify-content:center; }
+  .kv-calculus .cal-tools #cxnav .cxnav-k { overflow:hidden; }
+  .kv-calculus .cal-tools #cxnav .cxnav-ar { font-size:21px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .kv-calculus *, .kv-calculus *::before, .kv-calculus *::after { transition:none !important; animation:none !important; }
+}
